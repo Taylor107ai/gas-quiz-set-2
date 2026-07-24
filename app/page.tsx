@@ -6,6 +6,7 @@ import { questions } from "./questions";
 const ORDER_KEY = "question-set-2-order";
 const INDEX_KEY = "question-set-2-index";
 const RANDOM_KEY = "question-set-2-random";
+const ASSET_BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 function shuffle(ids: string[]) {
   const result = [...ids];
@@ -205,7 +206,7 @@ export default function Home() {
               {currentQuestion.image && (
                 <img
                   className="answer-diagram"
-                  src={currentQuestion.image}
+                  src={`${ASSET_BASE_PATH}${currentQuestion.image}`}
                   alt={currentQuestion.imageAlt ?? ""}
                 />
               )}
@@ -214,7 +215,10 @@ export default function Home() {
                 <div className="symbol-grid">
                   {currentQuestion.symbols.map((symbol) => (
                     <figure key={symbol.label}>
-                      <img src={symbol.image} alt={`${symbol.label}電路符號`} />
+                      <img
+                        src={`${ASSET_BASE_PATH}${symbol.image}`}
+                        alt={`${symbol.label}電路符號`}
+                      />
                       <figcaption>{symbol.label}</figcaption>
                     </figure>
                   ))}
