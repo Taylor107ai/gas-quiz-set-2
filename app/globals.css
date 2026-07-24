@@ -79,6 +79,7 @@ h1 {
   color: #ffffff;
   font-size: 0.9rem;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -321,6 +322,22 @@ h2 {
 
   .symbol-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  .quiz-shell {
+    background:
+      linear-gradient(180deg, var(--blue) 0 12.5rem, var(--surface) 12.5rem 100%);
+  }
+
+  .topbar {
+    min-height: 8.75rem;
+    flex-wrap: wrap;
+  }
+
+  .shuffle-button {
+    width: 100%;
   }
 }
 

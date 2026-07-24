@@ -82,9 +82,10 @@ export default function Home() {
             type="button"
             className="shuffle-button"
             aria-pressed={randomMode}
+            aria-label={`隨機次序：${randomMode ? "開" : "關"}`}
             onClick={toggleRandom}
           >
-            {randomMode ? "隨機中" : "順序"}
+            隨機次序：{randomMode ? "開" : "關"}
           </button>
         </header>
 
