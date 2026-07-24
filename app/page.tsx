@@ -22,6 +22,7 @@ export default function Home() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answerVisible, setAnswerVisible] = useState(false);
   const [randomMode, setRandomMode] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -55,6 +56,16 @@ export default function Home() {
   const isFirst = currentIndex === 0;
   const isLast = currentIndex === questions.length - 1;
   const progress = ((currentIndex + 1) / questions.length) * 100;
+  const normalizedQuery = searchQuery.trim().toLocaleLowerCase("zh-HK");
+  const searchResults = useMemo(() => {
+    if (!normalizedQuery) return [];
+
+    return questions.filter((question) =>
+      `${question.unit} 第 ${question.number} 題 ${question.question}`
+        .toLocaleLowerCase("zh-HK")
+        .includes(normalizedQuery),
+    );
+  }, [normalizedQuery]);
 
   const goTo = (nextIndex: number) => {
     setCurrentIndex(nextIndex);
@@ -68,6 +79,17 @@ export default function Home() {
     setOrder(nextMode ? shuffle(allIds) : allIds);
     setCurrentIndex(0);
     setAnswerVisible(false);
+    setSearchQuery("");
+  };
+
+  const selectSearchResult = (questionId: string) => {
+    const resultIndex = order.indexOf(questionId);
+    if (resultIndex === -1) return;
+
+    setCurrentIndex(resultIndex);
+    setAnswerVisible(false);
+    setSearchQuery("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -96,6 +118,56 @@ export default function Home() {
         <div className="progress-track" aria-hidden="true">
           <span style={{ width: `${progress}%` }} />
         </div>
+
+        <section className="search-area" aria-label="搜尋題目">
+          <label htmlFor="question-search">搜尋題目</label>
+          <div className="search-row">
+            <input
+              id="question-search"
+              type="search"
+              inputMode="search"
+              placeholder="輸入關鍵字，例如：回火"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                className="clear-search-button"
+                onClick={() => setSearchQuery("")}
+              >
+                清除
+              </button>
+            )}
+          </div>
+
+          {normalizedQuery && (
+            <div className="search-results" aria-live="polite">
+              <p className="search-count">
+                {searchResults.length > 0
+                  ? `搵到 ${searchResults.length} 題`
+                  : "搵唔到相關題目"}
+              </p>
+              {searchResults.length > 0 && (
+                <ul>
+                  {searchResults.map((question) => (
+                    <li key={question.id}>
+                      <button
+                        type="button"
+                        onClick={() => selectSearchResult(question.id)}
+                      >
+                        <span>
+                          {question.unit} · 第 {question.number} 題
+                        </span>
+                        {question.question}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+        </section>
 
         <article className="question-card">
           <div className="question-meta">

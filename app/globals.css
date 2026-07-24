@@ -34,7 +34,7 @@ button {
 .quiz-shell {
   min-height: 100svh;
   background:
-    linear-gradient(180deg, var(--blue) 0 10rem, var(--surface) 10rem 100%);
+    linear-gradient(180deg, var(--blue) 0 13.25rem, var(--surface) 13.25rem 100%);
   padding: 1.25rem 1rem 2.5rem;
 }
 
@@ -89,6 +89,8 @@ h1 {
 }
 
 .shuffle-button:focus-visible,
+.clear-search-button:focus-visible,
+.search-results button:focus-visible,
 .reveal-button:focus-visible,
 .secondary-button:focus-visible,
 .next-button:focus-visible {
@@ -117,6 +119,117 @@ h1 {
   height: 100%;
   background: #ffffff;
   transition: width 180ms ease;
+}
+
+.search-area {
+  margin-bottom: 1rem;
+}
+
+.search-area > label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.55rem;
+}
+
+.search-row input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.search-row input::placeholder {
+  color: #898989;
+}
+
+.search-row input:focus {
+  outline: 3px solid #ffae13;
+  outline-offset: 2px;
+}
+
+.clear-search-button {
+  min-height: 3rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 4px;
+  background: transparent;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-results {
+  margin-top: 0.6rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow:
+    rgba(0, 0, 0, 0) 0 84px 24px,
+    rgba(0, 0, 0, 0.01) 0 54px 22px,
+    rgba(0, 0, 0, 0.04) 0 30px 18px,
+    rgba(0, 0, 0, 0.08) 0 13px 13px,
+    rgba(0, 0, 0, 0.09) 0 3px 7px;
+}
+
+.search-count {
+  margin: 0;
+  padding: 0.72rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.search-results ul {
+  max-height: 21rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+}
+
+.search-results li + li {
+  border-top: 1px solid var(--border);
+}
+
+.search-results button {
+  display: block;
+  width: 100%;
+  padding: 0.85rem;
+  border: 0;
+  background: #ffffff;
+  color: var(--foreground);
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-results button:hover {
+  background: var(--blue-soft);
+}
+
+.search-results button span {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--blue);
+  font-size: 0.76rem;
+  font-weight: 600;
 }
 
 .question-card {
@@ -328,7 +441,7 @@ h2 {
 @media (max-width: 360px) {
   .quiz-shell {
     background:
-      linear-gradient(180deg, var(--blue) 0 12.5rem, var(--surface) 12.5rem 100%);
+      linear-gradient(180deg, var(--blue) 0 16rem, var(--surface) 16rem 100%);
   }
 
   .topbar {

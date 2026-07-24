@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "問題集 2｜氣體裝置工程溫習",
-  description: "60 題氣體裝置工程問題，支援隨機次序及逐題顯示答案。",
+  description: "60 題氣體裝置工程問題，支援題目搜尋、隨機次序及逐題顯示答案。",
   openGraph: {
     title: "問題集 2｜氣體裝置工程溫習",
     description: "60 題｜隨機次序｜逐題睇答案",
